@@ -16,13 +16,14 @@ import { Account } from 'src/account/entities/account.entity';
 import { EmailToken } from 'src/auth/entities/emailToken.entity';
 import { PasswordToken } from 'src/auth/entities/passwordToken.entity';
 import { Transaction } from 'src/transaction/entities/transaction.entity';
+import { InferAttributes, InferCreationAttributes } from 'sequelize';
 
 @Table({
   tableName: 'users',
   timestamps: true,
   underscored: true,
 })
-export class User extends Model<User> {
+export class User extends Model<InferAttributes<User>, InferCreationAttributes<User>> {
   @PrimaryKey
   @Default(DataType.UUIDV4)
   @Column(DataType.UUID)

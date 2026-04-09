@@ -1,3 +1,4 @@
+import { InferAttributes, InferCreationAttributes } from 'sequelize';
 import {
   AllowNull,
   BelongsTo,
@@ -16,7 +17,7 @@ import { User } from 'src/user/entities/user.entity';
   timestamps: true,
   underscored: true,
 })
-export class EmailToken extends Model<EmailToken> {
+export class EmailToken extends  Model<InferAttributes<EmailToken>, InferCreationAttributes<EmailToken>> {
   @PrimaryKey
   @Unique
   @Column(DataType.UUID)
